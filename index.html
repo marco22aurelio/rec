@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sua Jornada na Física</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Orbitron:wght@500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cor-fundo: #121212; /* Fundo escuro moderno */
+            --cor-principal: #1e1e1e; /* Cinza escuro */
+            --cor-secundaria: #2d2d2d; /* Cinza médio */ 
+            --cor-destaque: #ff6b6b; /* Vermelho coral vibrante */
+            --cor-texto: #f5f5f5; /* Branco suave */
+            --cor-destaque-secundaria: #4ecdc4; /* Turquesa para contrastes */
+        }
+
+        body {
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+            font-family: 'Roboto', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .caixa-principal {
+            background-color: var(--cor-principal);
+            width: 90%;
+            max-width: 650px;
+            text-align: center;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 25px rgba(255, 107, 107, 0.1);
+            border: 1px solid var(--cor-destaque-secundaria);
+        }
+
+        h1 {
+            color: var(--cor-destaque);
+            margin-bottom: 30px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            letter-spacing: 1px;
+            text-shadow: 0 0 10px rgba(255, 107, 107, 0.3);
+        }
+
+        .caixa-perguntas {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: justify;
+            text-align-last: center;
+            padding: 0 15px;
+            font-weight: 500;
+            hyphens: auto;
+            color: var(--cor-texto);
+        }
+
+        .caixa-alternativas {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        button {
+            background-color: var(--cor-secundaria);
+            color: var(--cor-texto);
+            border: 1px solid var(--cor-destaque-secundaria);
+            border-radius: 8px;
+            padding: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+            text-align: left;
+            font-weight: 400;
+        }
+
+        button:hover {
+            background-color: var(--cor-destaque);
+            color: var(--cor-principal);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(255, 107, 107, 0.3);
+            border-color: var(--cor-destaque);
+        }
+
+        .caixa-resultado {
+            margin-top: 30px;
+            font-size: 1.1rem;
+            line-height: 1.7;
+            text-align: justify;
+            text-align-last: center;
+            background-color: rgba(78, 205, 196, 0.1);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 3px solid var(--cor-destaque);
+        }
+
+        .botao-reiniciar {
+            margin-top: 25px;
+            background-color: var(--cor-destaque);
+            color: var(--cor-principal);
+            font-weight: bold;
+            padding: 14px 28px;
+            font-size: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            width: auto;
+            display: inline-block;
+            border: none;
+        }
+
+        .botao-reiniciar:hover {
+            background-color: #ff5252;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 107, 107, 0.4);
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .caixa-perguntas {
+                font-size: 1.1rem;
+                padding: 0 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="caixa-principal">
+        <h1>Sua Jornada na Física</h1>
+        <div class="caixa-perguntas"></div>
+        <div class="caixa-alternativas"></div>
+        <div class="caixa-resultado">
+            <p class="texto-resultado"></p>
+            <button class="botao-reiniciar" style="display: none;">Refazer Jornada</button>
+        </div>
+    </div>
+
+    <script>
+        const caixaPerguntas = document.querySelector(".caixa-perguntas");
+        const caixaAlternativas = document.querySelector(".caixa-alternativas");
+        const textoResultado = document.querySelector(".texto-resultado");
+        const botaoReiniciar = document.querySelector(".botao-reiniciar");
+
+        const perguntas = [
+            {
+                enunciado: "No primeiro ano da faculdade de Física, você se depara com uma matéria extremamente desafiadora. Como decide abordar essa dificuldade?",
+                alternativas: [
+                    {
+                        texto: "Formar um grupo de estudos com colegas para aprender juntos",
+                        afirmacao: "Você criou laços fortes com seus colegas e descobriu que o aprendizado colaborativo é muito eficaz."
+                    },
+                    {
+                        texto: "Procurar o professor durante o horário de atendimento para tirar dúvidas",
+                        afirmacao: "Sua iniciativa impressionou os professores e você ganhou mentoria valiosa."
+                    },
+                    {
+                        texto: "Dedicar horas extras de estudo individual até dominar o conteúdo",
+                        afirmacao: "Sua disciplina e método de estudo independente renderam ótimos resultados acadêmicos."
+                    }
+                ]
+            },
+            {
+                enunciado: "Durante a graduação, você tem a oportunidade de escolher uma área para se especializar. Qual área da Física mais te atrai?",
+                alternativas: [
+                    {
+                        texto: "Física Teórica e Matemática",
+                        afirmacao: "Você mergulhou no mundo das equações complexas e modelos teóricos que explicam o universo."
+                    },
+                    {
+                        texto: "Física Experimental e Pesquisa Aplicada",
+                        afirmacao: "Seu talento para montar experimentos e analisar dados concretos se destacou."
+                    },
+                    {
+                        texto: "Astrofísica e Cosmologia",
+                        afirmacao: "O estudo do cosmos e dos grandes mistérios do universo se tornou sua paixão."
+                    }
+                ]
+            },
+            {
+                enunciado: "No laboratório, um experimento importante não está dando os resultados esperados. Como você reage?",
+                alternativas: [
+                    {
+                        texto: "Revisar minuciosamente cada etapa do procedimento",
+                        afirmacao: "Sua atenção aos detalhes revelou um pequeno erro na montagem experimental."
+                    },
+                    {
+                        texto: "Consultar pesquisas similares para comparar metodologias",
+                        afirmacao: "Sua pesquisa bibliográfica trouxe novos insights para resolver o problema."
+                    },
+                    {
+                        texto: "Repensar toda a abordagem teórica por trás do experimento",
+                        afirmacao: "Sua capacidade de pensar fora da caixa levou a uma descoberta inesperada."
+                    }
+                ]
+            },
+            {
+                enunciado: "Ao final da graduação, você precisa decidir sobre seu futuro. Qual caminho seguir?",
+                alternativas: [
+                    {
+                        texto: "Mestrado e Doutorado para seguir carreira acadêmica",
+                        afirmacao: "Você se tornou um pesquisador dedicado, contribuindo para o avanço da ciência."
+                    },
+                    {
+                        texto: "Trabalhar na indústria aplicando conhecimentos físicos",
+                        afirmacao: "Sua capacidade de resolver problemas complexos foi valorizada no mercado."
+                    },
+                    {
+                        texto: "Ensinar Física para inspirar novas gerações",
+                        afirmacao: "Seu talento para explicar conceitos complexos de forma simples transformou vidas."
+                    }
+                ]
+            },
+            {
+                enunciado: "Durante sua carreira, você descobre uma contradição entre dados experimentais e teorias estabelecidas. O que faz?",
+                alternativas: [
+                    {
+                        texto: "Publicar os resultados e desafiar a teoria vigente",
+                        afirmacao: "Sua coragem em questionar paradigmas levou a uma revolução científica."
+                    },
+                    {
+                        texto: "Procurar erros em sua própria metodologia antes de concluir",
+                        afirmacao: "Seu ceticismo científico evitou conclusões precipitadas."
+                    },
+                    {
+                        texto: "Colaborar com outros especialistas para investigar o fenômeno",
+                        afirmacao: "Seu trabalho em equipe resultou em uma descoberta importante."
+                    }
+                ]
+            }
+        ];
+
+        let atual = 0;
+        let perguntaAtual;
+        let historiaFinal = "";
+
+        function mostraPergunta() {
+            if (atual >= perguntas.length) {
+                mostraResultado();
+                return;
+            }
+            perguntaAtual = perguntas[atual];
+            caixaPerguntas.textContent = perguntaAtual.enunciado;
+            caixaAlternativas.textContent = "";
+            mostraAlternativas();
+        }
+
+        function mostraAlternativas() {
+            for (const alternativa of perguntaAtual.alternativas) {
+                const botaoAlternativas = document.createElement("button");
+                botaoAlternativas.textContent = alternativa.texto;
+                botaoAlternativas.addEventListener("click", () => respostaSelecionada(alternativa));
+                caixaAlternativas.appendChild(botaoAlternativas);
+            }
+        }
+
+        function respostaSelecionada(opcaoSelecionada) {
+            const afirmacoes = opcaoSelecionada.afirmacao;
+            historiaFinal += afirmacoes + " ";
+            atual++;
+            mostraPergunta();
+        }
+
+        function mostraResultado() {
+            caixaPerguntas.textContent = "O Legado da Sua Carreira";
+            textoResultado.textContent = `Ao longo dos anos, sua trajetória na Física foi marcante. ${historiaFinal} Suas contribuições para a ciência serão lembradas por gerações futuras.`;
+            caixaAlternativas.textContent = "";
+            
+            botaoReiniciar.style.display = "inline-block";
+            botaoReiniciar.addEventListener("click", reiniciarJogo);
+        }
+
+        function reiniciarJogo() {
+            atual = 0;
+            historiaFinal = "";
+            textoResultado.textContent = "";
+            botaoReiniciar.style.display = "none";
+            mostraPergunta();
+        }
+
+        mostraPergunta();
+    </script>
+</body>
+</html>
